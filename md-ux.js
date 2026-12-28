@@ -56,7 +56,7 @@
 
 	// ID du conteneur HTML où seront insérés les liens.
 	// Assurez-vous d'avoir bien placé <div id="quick-link-container"></div> dans votre header.
-	const targetContainerId = "id-right"; 
+	const targetContainerId = "mdux-shortcuts"; 
 
 	// =================================================================================
 	// 2. LOGIQUE D'INJECTION DES LIENS
@@ -168,7 +168,7 @@ undefined
                 
                 // 2. CRÉATION DE L'ENVELOPPE TAB BAR
                 const dragDropAreaTabBar = document.createElement('div');
-                dragDropAreaTabBar.id = 'dragDropAreaTabBar';
+                dragDropAreaTabBar.id = 'mdux-shortcuts-bar';
                 dragDropAreaTabBar.className = 'tabBar tabBarWithBottom';
 
                 // 3. CRÉATION DU CONTENEUR DE RACCOURCIS
@@ -291,4 +291,83 @@ undefined
 	}
 	
 
+})();
+
+// =====================================================================================
+// Lot 1 : barre du haut (fil d'Ariane, recherche, utilisateur) et menu mobile
+// Mise en forme : md-ux-lot1.css
+// =====================================================================================
+(function() {
+	'use strict';
+
+	// Posée tout de suite, avant l'affichage, pour éviter un saut de mise en page
+	document.documentElement.classList.add('mdux');
+
+	function initTopBar() {
+		const header = document.getElementById('id-top');
+		if (!header || document.getElementById('mdux-topbar')) return;
+
+		// Ancienne feuille de style encore en cache (1 h) : on garde l'ancien affichage
+		if (!getComputedStyle(document.documentElement).getPropertyValue('--mdux-bar')) {
+			document.documentElement.classList.remove('mdux');
+			return;
+		}
+
+		const bar = document.createElement('div');
+		bar.id = 'mdux-topbar';
+
+		const burger = document.createElement('button');
+		burger.id = 'mdux-burger';
+		burger.type = 'button';
+		burger.setAttribute('aria-label', 'Menu');
+		burger.setAttribute('aria-expanded', 'false');
+		burger.innerHTML = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
+		bar.appendChild(burger);
+
+		// Le module Breadcrumb ajoute son fil d'Ariane plus tard : on l'attend
+		function takeBreadcrumb() {
+			const breadcrumb = document.querySelector('.breadCrumbHolder');
+			if (breadcrumb) burger.after(breadcrumb);
+			return !!breadcrumb;
+		}
+		if (!takeBreadcrumb()) {
+			const observer = new MutationObserver(function() {
+				if (takeBreadcrumb()) observer.disconnect();
+			});
+			observer.observe(document.body, { childList: true });
+			window.addEventListener('load', function() {
+				setTimeout(function() { observer.disconnect(); }, 3000);
+			});
+		}
+
+		const search = document.getElementById('blockvmenusearch');
+		if (search) bar.appendChild(search);
+
+		const backdrop = document.createElement('div');
+		backdrop.id = 'mdux-backdrop';
+
+		header.after(bar, backdrop);
+
+		function setMenu(open) {
+			document.body.classList.toggle('mdux-menu-open', open);
+			burger.setAttribute('aria-expanded', String(open));
+		}
+
+		burger.addEventListener('click', function() {
+			setMenu(!document.body.classList.contains('mdux-menu-open'));
+		});
+		backdrop.addEventListener('click', function() { setMenu(false); });
+		document.addEventListener('keydown', function(event) {
+			if (event.key === 'Escape' && document.body.classList.contains('mdux-menu-open')) {
+				setMenu(false);
+				burger.focus();
+			}
+		});
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initTopBar);
+	} else {
+		initTopBar();
+	}
 })();

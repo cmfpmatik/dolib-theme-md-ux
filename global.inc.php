@@ -90,4 +90,5 @@ if (!empty($conf->global->MAIN_THEME_DARKMODEENABLED)) {
 }
 
 require __DIR__ . '/style.css';
+require __DIR__ . '/md-ux-lot1.css';
 ?>

@@ -15,9 +15,20 @@
 	// =================================================================================
 	// 1. LISTE DES RACCOURCIS (À MODIFIER)
 	// =================================================================================
-	// Utilisez DOL_URL_ROOT pour le chemin de base (ex: /dolibarr).
-	// Le reste du chemin doit être le chemin exact du module.
+	// Indiquez le chemin depuis la racine de Dolibarr (ex: /compta/...) :
+	// l'adresse de base est ajoutée automatiquement.
 	const mainMenuToken = 'mainmenu';
+
+	// Adresse de base de Dolibarr ('' à la racine, '/dolibarr' en sous-dossier),
+	// déduite de l'adresse de ce script : <base>/theme/md-ux/md-ux.js
+	const baseURL = (function() {
+		const script = document.currentScript;
+		const match = script && script.src
+			? new URL(script.src).pathname.match(/^(.*)\/theme\/[^\/]+\/[^\/]+\.js$/)
+			: null;
+		if (match) return match[1];
+		return (typeof DOL_URL_ROOT !== 'undefined') ? DOL_URL_ROOT : '';
+	})();
 
 	const quickLinksData = [
 		{
@@ -32,7 +43,7 @@
 			visibleOn: "mainmenu"
 		},
 		{
-			label: "Modifier une intervention",
+			label: "Création d'une intervention",
 			url: "/fichinter/card.php?action=create",
 			visibleOn: "mainmenu"
 		},
@@ -58,9 +69,6 @@
         return;
     }
     
-    // Assurez-vous que DOL_URL_ROOT est accessible globalement ou utilisez une valeur par défaut
-    const baseURL = (typeof DOL_URL_ROOT !== 'undefined') ? DOL_URL_ROOT : '/'; 
-
     const currentUrl = window.location.href.toLowerCase();
 
     // --- Création de la <div> enveloppante ---
@@ -78,9 +86,8 @@
 
       // --- Correction de l'URL ---
       let finalUrl = item.url;
-      // Si l'URL est relative et ne commence pas par le chemin de base (ex: /compta/...),
-      // on ajoute baseURL si ce n'est pas déjà un chemin absolu (http://...)
-      if (!finalUrl.startsWith('http') && !finalUrl.startsWith(baseURL)) {
+      // On ajoute baseURL, sauf si c'est déjà une adresse complète (http://...)
+      if (!/^https?:\/\//i.test(finalUrl)) {
            finalUrl = baseURL + finalUrl;
       }
 

@@ -520,3 +520,372 @@ undefined
 		init();
 	}
 })();
+
+// =====================================================================================
+// Menu : compte, favoris, bouton Créer et recherche en tête du menu de gauche
+// Mise en forme : fin de md-ux-lot3.css
+// =====================================================================================
+(function() {
+	'use strict';
+
+	const root = document.documentElement;
+
+	function initMenuTools() {
+		const left = document.getElementById('id-left');
+		// Sans menu de gauche, ou avec l'ancienne feuille de style en cache : tout reste en haut
+		if (!left || !document.getElementById('mdux-topbar') || document.getElementById('mdux-tools')) return;
+		if (!getComputedStyle(root).getPropertyValue('--mdux-tools')) return;
+
+		const user = document.getElementById('topmenu-login-dropdown');
+		const bookmarks = document.getElementById('topmenu-bookmark-dropdown');
+		const search = document.getElementById('blockvmenusearch');
+
+		const tools = document.createElement('div');
+		tools.id = 'mdux-tools';
+		const row = document.createElement('div');
+		row.className = 'mdux-tools-row';
+		if (user) row.appendChild(user);
+		if (bookmarks) row.appendChild(bookmarks);
+		if (row.children.length) tools.appendChild(row);
+		if (search) tools.appendChild(search);
+		if (!tools.children.length) return;
+
+		left.prepend(tools);
+		root.classList.add('mdux-in-menu');
+
+		// Bouton Créer : dans le menu sur ordinateur, dans la barre du haut sur tablette et mobile
+		const create = document.getElementById('topmenu-quickadd-dropdown');
+		if (create) {
+			const home = create.parentNode;
+			const desktop = window.matchMedia('(min-width: 1024px)');
+			const placeCreate = function() {
+				if (desktop.matches) row.after(create);
+				else home.prepend(create);
+			};
+			if (!row.parentNode) tools.prepend(row);
+			placeCreate();
+			desktop.addEventListener('change', placeCreate);
+		}
+
+		// Ctrl+Maj+B ouvre les favoris : le menu doit alors être visible
+		if (bookmarks) {
+			document.addEventListener('keydown', function(event) {
+				if (!event.ctrlKey || !event.shiftKey || event.key.toLowerCase() !== 'b') return;
+				document.body.classList.remove('sidebar-collapse');
+				const burger = document.getElementById('mdux-burger');
+				if (burger && burger.offsetParent && !document.body.classList.contains('mdux-menu-open')) burger.click();
+			}, true);
+		}
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initMenuTools);
+	} else {
+		initMenuTools();
+	}
+})();
+
+// =====================================================================================
+// Mobile : recherche dans la barre du haut, menu en une seule liste dépliable
+// Les sous-menus viennent de core/get_menudiv.php (menu téléphone de Dolibarr, selon
+// les droits de l'utilisateur). S'il ne répond pas, chaque rubrique reste un lien.
+// Mise en forme : fin de md-ux-lot3.css
+// =====================================================================================
+(function() {
+	'use strict';
+
+	const root = document.documentElement;
+	const mobile = window.matchMedia('(max-width: 767px)');
+	const cacheMinutes = 30;
+
+	function el(tag, className, text) {
+		const node = document.createElement(tag);
+		if (className) node.className = className;
+		if (text) node.textContent = text;
+		return node;
+	}
+
+	// --- Recherche -------------------------------------------------------------------
+	function initSearch(bar, tools) {
+		const block = document.getElementById('blockvmenusearch');
+		if (!block) return;
+		const forms = Array.from(block.querySelectorAll('#divsearchforms2 form'))
+			.filter(function(form) { return form.querySelector('[name="search_all"]'); });
+
+		// Navigateur d'ordinateur réduit : pas de formulaires, on déplace la recherche habituelle
+		if (!forms.length) {
+			const place = function() {
+				if (mobile.matches) bar.appendChild(block);
+				else tools.appendChild(block);
+			};
+			place();
+			mobile.addEventListener('change', place);
+			return;
+		}
+
+		const form = el('form', '');
+		form.id = 'mdux-search';
+		form.setAttribute('role', 'search');
+		const input = el('input', '');
+		input.type = 'search';
+		input.placeholder = 'Rechercher';
+		input.autocomplete = 'off';
+		input.setAttribute('aria-label', 'Rechercher');
+		input.setAttribute('enterkeyhint', 'search');
+		const panel = el('div', 'mdux-search-panel');
+		panel.appendChild(el('div', 'mdux-search-title', 'Rechercher dans'));
+
+		function send(target) {
+			const field = target.querySelector('[name="search_all"]');
+			field.value = input.value.trim();
+			target.submit();
+		}
+
+		forms.forEach(function(target) {
+			const button = el('button', 'mdux-search-type');
+			button.type = 'button';
+			const icon = target.querySelector('span[class*="fa-"]');
+			if (icon) button.appendChild(icon.cloneNode(false));
+			button.appendChild(el('span', '', target.querySelector('[name="search_all"]').placeholder));
+			button.addEventListener('click', function() { send(target); });
+			panel.appendChild(button);
+		});
+
+		form.append(input, panel);
+		bar.appendChild(form);
+		root.classList.add('mdux-mobile-search');
+
+		const setOpen = function(open) { form.classList.toggle('open', open); };
+		input.addEventListener('focus', function() { setOpen(true); });
+		form.addEventListener('submit', function(event) {
+			event.preventDefault();
+			if (input.value.trim()) send(forms[0]);
+		});
+		document.addEventListener('click', function(event) {
+			if (!form.contains(event.target)) setOpen(false);
+		});
+		document.addEventListener('keydown', function(event) {
+			if (event.key !== 'Escape' || !form.classList.contains('open')) return;
+			setOpen(false);
+			input.blur();
+		});
+	}
+
+	// --- Menu ------------------------------------------------------------------------
+	function getGroups() {
+		return Array.from(document.querySelectorAll('#tmenu_tooltip li:is(.tmenu, .tmenusel):not(.menuhider)'))
+			.map(function(item) {
+				const link = item.querySelector('a[href]');
+				const label = item.querySelector('a.tmenulabel') || link;
+				const image = item.querySelector('.topmenuimage');
+				const icon = item.querySelector('.topmenuimage span, .mainmenu span');
+				if (!link) return null;
+				// Le thème change en CSS certains noms (::after) et les icônes (::before)
+				const renamed = /^"(.+)"$/.exec(getComputedStyle(label, '::after').content);
+				const glyph = image && /^"(.)"$/.exec(getComputedStyle(image, '::before').content);
+				return {
+					id: item.id.replace('mainmenutd_', ''),
+					href: link.getAttribute('href'),
+					label: renamed ? renamed[1] : item.textContent.trim(),
+					title: item.textContent.trim(),
+					glyph: glyph ? glyph[1] : '',
+					icon: icon ? icon.className.replace(/\bfa-fw\b/, '') : '',
+					current: item.classList.contains('tmenusel')
+				};
+			})
+			.filter(Boolean);
+	}
+
+	function parseMenu(html) {
+		const page = new DOMParser().parseFromString(html, 'text/html');
+		return Array.from(page.querySelectorAll('li.lilevel0')).map(function(group) {
+			const entries = [];
+			group.querySelectorAll('li').forEach(function(item) {
+				const match = /lilevel([1-9])/.exec(item.className);
+				const label = item.textContent.trim();
+				if (!match || !label) return;
+				const link = item.querySelector('a[href]');
+				const href = link ? link.getAttribute('href') : '';
+				const entry = { level: Number(match[1]), label: label, href: /^(\/|#)?$/.test(href) ? '' : href, children: [] };
+				if (entry.level === 1 || !entries.length) entries.push(entry);
+				else entries[entries.length - 1].children.push(entry);
+			});
+			const title = group.querySelector('a');
+			return { title: title ? title.textContent.trim() : '', entries: entries };
+		});
+	}
+
+	function loadMenu(base) {
+		// Gardé par utilisateur, pour la durée de l'onglet
+		const profile = document.querySelector('#topmenu-login-dropdown a[href*="/user/card.php?id="]');
+		const user = profile && /[?&]id=(\d+)/.exec(profile.getAttribute('href'));
+		const key = user ? 'mdux-menu-' + base + '-' + user[1] : '';
+		try {
+			const saved = key && JSON.parse(sessionStorage.getItem(key));
+			if (saved && Date.now() - saved.time < cacheMinutes * 60000) return Promise.resolve(saved.menu);
+		} catch (e) { /* stockage indisponible */ }
+
+		return fetch(base + '/core/get_menudiv.php', { credentials: 'same-origin' })
+			.then(function(response) {
+				if (!response.ok) throw new Error('menu ' + response.status);
+				return response.text();
+			})
+			.then(function(html) {
+				const menu = parseMenu(html);
+				if (!menu.length) throw new Error('menu vide');
+				try {
+					if (key) sessionStorage.setItem(key, JSON.stringify({ time: Date.now(), menu: menu }));
+				} catch (e) { /* stockage indisponible */ }
+				return menu;
+			});
+	}
+
+	function initMenu(left, tools, burger) {
+		const groups = getGroups();
+		if (!groups.length) return;
+
+		const themeLink = document.querySelector('script[src*="/theme/"][src*="md-ux.js"]');
+		const base = themeLink ? new URL(themeLink.src).pathname.replace(/\/theme\/.*$/, '') : '';
+		const nav = el('nav', '');
+		nav.id = 'mdux-mobile-menu';
+		nav.setAttribute('aria-label', 'Menu principal');
+		let request = null;
+
+		function setOpen(group, open) {
+			group.node.classList.toggle('open', open);
+			group.button.setAttribute('aria-expanded', String(open));
+		}
+
+		function makeLink(entry, group) {
+			if (!entry.href) return el('span', 'mdux-mm-link', entry.label);
+			const link = el('a', 'mdux-mm-link', entry.label);
+			// Sans la rubrique dans l'adresse, Dolibarr garderait la précédente
+			const separator = entry.href.includes('?') ? '&' : '?';
+			const local = entry.href.charAt(0) === '/' && entry.href.charAt(1) !== '/';
+			link.href = local && !/[?&]mainmenu=/.test(entry.href)
+				? entry.href.replace(/(#.*)?$/, separator + 'mainmenu=' + encodeURIComponent(group.id) + '$1')
+				: entry.href;
+			return link;
+		}
+
+		function fill(group, entries) {
+			group.list.textContent = '';
+			entries.forEach(function(entry) {
+				const item = el('div', 'mdux-mm-entry');
+				const row = el('div', 'mdux-mm-row');
+				const text = makeLink(entry, group);
+				row.appendChild(text);
+				item.appendChild(row);
+				if (entry.children.length) {
+					const toggle = el('button', 'mdux-mm-toggle');
+					toggle.type = 'button';
+					toggle.setAttribute('aria-label', 'Sous-menu ' + entry.label);
+					const sub = el('div', 'mdux-mm-sub');
+					entry.children.forEach(function(child) {
+						const link = makeLink(child, group);
+						link.classList.add('mdux-mm-level' + Math.min(child.level, 4));
+						sub.appendChild(link);
+					});
+					const flip = function(open) {
+						item.classList.toggle('open', open);
+						toggle.setAttribute('aria-expanded', String(open));
+					};
+					const click = function() { flip(!item.classList.contains('open')); };
+					toggle.addEventListener('click', click);
+					if (!entry.href) text.addEventListener('click', click);
+					flip(entries.length === 1);
+					row.appendChild(toggle);
+					item.appendChild(sub);
+				}
+				group.list.appendChild(item);
+			});
+		}
+
+		function load() {
+			if (request) return request;
+			request = loadMenu(base).then(function(menu) {
+				groups.forEach(function(group, index) {
+					// Même ordre que le menu principal ; sinon, même titre
+					const found = menu.length === groups.length
+						? menu[index]
+						: menu.find(function(m) { return m.title === group.title; });
+					group.loaded = true;
+					if (found && found.entries.length) fill(group, found.entries);
+					else group.empty = true;
+				});
+			});
+			request.catch(function() {
+				groups.forEach(function(group) { group.empty = true; setOpen(group, false); });
+			});
+			return request;
+		}
+
+		groups.forEach(function(group) {
+			group.node = el('div', 'mdux-mm-group' + (group.current ? ' current' : ''));
+			group.button = el('button', 'mdux-mm-main');
+			group.button.type = 'button';
+			const icon = el('span', (group.glyph ? 'fas' : group.icon) + ' mdux-mm-icon', group.glyph);
+			icon.setAttribute('aria-hidden', 'true');
+			group.button.append(icon, el('span', 'mdux-mm-label', group.label));
+			group.list = el('div', 'mdux-mm-list');
+			group.list.appendChild(el('div', 'mdux-mm-wait', 'Chargement…'));
+			group.node.append(group.button, group.list);
+			nav.appendChild(group.node);
+			setOpen(group, false);
+
+			group.button.addEventListener('click', function() {
+				if (group.empty) {
+					window.location.href = group.href;
+					return;
+				}
+				const open = !group.node.classList.contains('open');
+				groups.forEach(function(other) { setOpen(other, other === group && open); });
+				if (!open) return;
+				load().then(function() {
+					if (group.empty) window.location.href = group.href;
+					else group.node.scrollIntoView({ block: 'nearest' });
+				}, function() { window.location.href = group.href; });
+			});
+		});
+
+		tools.after(nav);
+		root.classList.add('mdux-mobile-menu');
+
+		const row = tools.querySelector('.mdux-tools-row');
+		const close = el('button', '', '×');
+		close.id = 'mdux-menu-close';
+		close.type = 'button';
+		close.setAttribute('aria-label', 'Fermer le menu');
+		close.addEventListener('click', function() {
+			burger.click();
+			burger.focus();
+		});
+		(row || tools).appendChild(close);
+
+		// Chargé à la première ouverture seulement, sur la rubrique en cours
+		burger.addEventListener('click', function() {
+			if (!mobile.matches || request) return;
+			const current = groups.find(function(group) { return group.current; });
+			if (current) setOpen(current, true);
+			load().catch(function() {});
+		});
+	}
+
+	function init() {
+		const left = document.getElementById('id-left');
+		const bar = document.getElementById('mdux-topbar');
+		const tools = document.getElementById('mdux-tools');
+		const burger = document.getElementById('mdux-burger');
+		// Ancienne feuille de style en cache : on garde le menu précédent
+		if (!left || !bar || !tools || !burger) return;
+		if (!getComputedStyle(root).getPropertyValue('--mdux-mobile')) return;
+		initSearch(bar, tools);
+		initMenu(left, tools, burger);
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', init);
+	} else {
+		init();
+	}
+})();

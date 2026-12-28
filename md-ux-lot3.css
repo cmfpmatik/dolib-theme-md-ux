@@ -400,7 +400,7 @@ html.mdux2 li.tmenusel {
   padding-top: 8px;
   border-radius: 8px;
   background-color: var(--mdux-tint);
-  box-shadow: inset 3px 0 0 var(--mdux-main);
+  box-shadow: none;
   opacity: 1;
 }
 
@@ -458,5 +458,456 @@ html.mdux2 #id-left {
 
   html.mdux2 div.arearef {
     font-size: 12.8px;
+  }
+}
+
+/* --- Compte, favoris, Créer et recherche en tête du menu de gauche ---------- */
+:root {
+  --mdux-tools: 1;
+}
+
+html.mdux.mdux2.mdux-in-menu {
+  --mdux-user: 130px;
+}
+
+#mdux-tools {
+  padding: 0 8px 10px;
+  border-bottom: 1px solid var(--mdux-line);
+  margin-bottom: 8px;
+}
+
+#mdux-tools .mdux-tools-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+#mdux-tools .mdux-tools-row > .dropdown {
+  position: static;
+  margin: 0;
+  padding: 0;
+}
+
+#mdux-tools .dropdown > a.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 6px;
+  border-radius: 6px;
+  color: var(--mdux-ink);
+}
+
+#mdux-tools .dropdown > a.dropdown-toggle:hover,
+#mdux-tools .dropdown.open > a.dropdown-toggle {
+  background: var(--mdux-tint);
+}
+
+#mdux-tools .dropdown > .dropdown-menu {
+  top: 100%;
+  right: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+#mdux-tools #blockvmenusearch {
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+#mdux-tools #blockvmenusearch .select2-container {
+  width: 100% !important;
+}
+
+@media print {
+  #mdux-tools {
+    display: none;
+  }
+}
+
+/* --- Ordinateur : menu, sous-menu et page se touchent ------------------------ */
+@media only screen and (min-width: 1024px) {
+  html.mdux2 #id-top.side-nav-vert {
+    box-sizing: border-box;
+    border-right: 1px solid var(--mdux-line);
+  }
+
+  html.mdux2 #id-container .side-nav {
+    left: var(--mdux-menu);
+    border: 0;
+  }
+
+  html.mdux2 body.sidebar-collapse #id-container .side-nav {
+    display: none;
+  }
+
+  html.mdux2 #id-container {
+    margin-left: calc(var(--mdux-menu) + 210px);
+    padding-left: 12px;
+  }
+
+  html.mdux2 body.sidebar-collapse #id-container {
+    margin-left: var(--mdux-menu);
+  }
+}
+
+/* --- Ordinateur : le menu ouvert couvre toute la hauteur, par-dessus la barre -- */
+@media only screen and (min-width: 1024px) {
+  html.mdux2.mdux-in-menu #id-container .side-nav {
+    z-index: 145;
+  }
+
+  html.mdux2.mdux-in-menu #id-left {
+    top: 0;
+    height: 100%;
+    padding-top: 0;
+  }
+
+  html.mdux2.mdux-in-menu #mdux-topbar {
+    padding-right: 12px;
+  }
+
+  /* La barre passe sous le menu, le fil d'Ariane reste lisible à côté */
+  html.mdux2.mdux-in-menu body:not(.sidebar-collapse) #mdux-topbar {
+    padding-left: 222px;
+  }
+
+  html.mdux.mdux2.mdux-in-menu #id-top div.login_block {
+    display: none !important;
+  }
+
+  #mdux-tools #topmenu-quickadd-dropdown {
+    position: relative;
+    display: block;
+    margin: 4px 0 8px;
+    padding: 0;
+  }
+
+  html.mdux2 #mdux-tools #topmenu-quickadd-dropdown > a.dropdown-toggle {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    background: var(--mdux-main);
+  }
+
+  html.mdux2 #mdux-tools #topmenu-quickadd-dropdown .dropdown-menu {
+    min-width: 0;
+  }
+
+  html.mdux2 #mdux-tools #topmenu-quickadd-dropdown .dropdown-item {
+    padding-right: 6px;
+    padding-left: 10px;
+  }
+
+  html.mdux2 #mdux-tools #topmenu-quickadd-dropdown > a.dropdown-toggle:hover {
+    background: var(--mdux-main-dark);
+  }
+}
+
+/* --- Mobile : recherche dans la barre, menu en une seule liste dépliable ----- */
+:root {
+  --mdux-mobile: 1;
+}
+
+#mdux-search,
+#mdux-mobile-menu,
+#mdux-menu-close {
+  display: none;
+}
+
+@media only screen and (max-width: 767px) {
+  html.mdux.mdux2.mdux-in-menu {
+    --mdux-user: 62px;
+  }
+
+  html.mdux.mdux2.mdux-in-menu #mdux-topbar {
+    padding-right: var(--mdux-user);
+  }
+
+  html.mdux2 #mdux-topbar #blockvmenusearch .select2-container {
+    width: 100% !important;
+  }
+
+  /* Recherche */
+  html.mdux-mobile-search #mdux-tools #blockvmenusearch {
+    display: none;
+  }
+
+  #mdux-search {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+  }
+
+  html.mdux2 #mdux-search input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--mdux-line);
+    border-radius: 18px;
+    background: var(--mdux-page);
+    color: var(--mdux-ink);
+    font-size: 16px; /* en dessous, l'iPhone zoome sur le champ */
+  }
+
+  .mdux-search-panel {
+    display: none;
+    position: fixed;
+    top: var(--mdux-bar);
+    right: 0;
+    left: 0;
+    box-sizing: border-box;
+    max-height: calc(100vh - var(--mdux-bar));
+    max-height: calc(100dvh - var(--mdux-bar));
+    padding: 8px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--mdux-line);
+    background: #fff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  #mdux-search.open .mdux-search-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+
+  .mdux-search-title {
+    grid-column: 1 / -1;
+    padding: 4px 8px;
+    color: var(--mdux-soft);
+    font-size: 13px;
+  }
+
+  .mdux-search-type {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--mdux-ink);
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .mdux-search-type:active {
+    background: var(--mdux-tint);
+  }
+
+  .mdux-search-type > span:first-child {
+    flex: 0 0 20px;
+    padding: 0;
+    text-align: center;
+  }
+
+  /* Tiroir : une seule colonne au lieu de deux */
+  html.mdux.mdux-mobile-menu body.mdux-menu-open #id-top.side-nav-vert {
+    left: calc(-1 * var(--mdux-menu));
+  }
+
+  html.mdux.mdux-mobile-menu body.mdux-menu-open #id-container .side-nav {
+    left: 0;
+    width: 88%;
+    max-width: 360px;
+    border: 0;
+  }
+
+  html.mdux.mdux-mobile-menu body.mdux-menu-open #id-left {
+    padding: 0 0 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  html.mdux-mobile-menu #id-left > .vmenu {
+    display: none;
+  }
+
+  html.mdux-mobile-menu #mdux-tools {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: 0;
+    padding: 2px 8px;
+    background: #fff;
+  }
+
+  html.mdux-mobile-menu #mdux-tools .mdux-tools-row {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  html.mdux2 #mdux-tools .user-header :is(p, small, span) {
+    color: var(--mdux-ink) !important;
+  }
+
+  #mdux-menu-close {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--mdux-ink);
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  #mdux-mobile-menu {
+    display: block;
+  }
+
+  .mdux-mm-group {
+    border-bottom: 1px solid var(--mdux-line);
+  }
+
+  .mdux-mm-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 50px;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    background: none;
+    color: var(--mdux-ink);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .mdux-mm-main .mdux-mm-icon {
+    flex: 0 0 24px;
+    margin: 0;
+    padding: 0;
+    color: var(--mdux-soft);
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .mdux-mm-group.current > .mdux-mm-main,
+  .mdux-mm-group.current > .mdux-mm-main .mdux-mm-icon {
+    color: var(--mdux-main);
+  }
+
+  .mdux-mm-group.open > .mdux-mm-main {
+    background: var(--mdux-tint);
+  }
+
+  /* Chevron, tourné quand c'est ouvert */
+  .mdux-mm-main::after,
+  .mdux-mm-toggle::after {
+    content: "";
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    margin: 0 4px 0 auto;
+    border: solid var(--mdux-soft);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+  }
+
+  .mdux-mm-group.open > .mdux-mm-main::after,
+  .mdux-mm-entry.open > .mdux-mm-row > .mdux-mm-toggle::after {
+    transform: rotate(-135deg);
+  }
+
+  .mdux-mm-list,
+  .mdux-mm-sub {
+    display: none;
+  }
+
+  .mdux-mm-group.open > .mdux-mm-list,
+  .mdux-mm-entry.open > .mdux-mm-sub {
+    display: block;
+  }
+
+  .mdux-mm-list {
+    padding: 4px 0 8px;
+  }
+
+  .mdux-mm-wait {
+    padding: 12px 16px 12px 52px;
+    color: var(--mdux-soft);
+    font-size: 14px;
+  }
+
+  .mdux-mm-row {
+    display: flex;
+    align-items: stretch;
+  }
+
+  html.mdux2 .mdux-mm-link {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 12px 6px 52px;
+    color: var(--mdux-ink);
+    font-size: 15px;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: normal;
+  }
+
+  html.mdux2 a.mdux-mm-link:active {
+    background: var(--mdux-tint);
+  }
+
+  .mdux-mm-toggle {
+    display: flex;
+    flex: 0 0 52px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--mdux-line);
+    background: none;
+  }
+
+  .mdux-mm-toggle::after {
+    margin: 0;
+  }
+
+  .mdux-mm-sub {
+    background: var(--mdux-page);
+  }
+
+  html.mdux2 .mdux-mm-sub .mdux-mm-link {
+    min-height: 42px;
+    padding-left: 64px;
+    font-size: 14px;
+  }
+
+  html.mdux2 .mdux-mm-sub .mdux-mm-level3 {
+    padding-left: 78px;
+    color: var(--mdux-soft);
+  }
+
+  html.mdux2 .mdux-mm-sub .mdux-mm-level4 {
+    padding-left: 92px;
+    color: var(--mdux-soft);
   }
 }

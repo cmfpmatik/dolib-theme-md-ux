@@ -1,4 +1,4 @@
-<?php if (!defined('ISLOADEDBYSTEELSHEET')) die('Must be call by steelsheet'); ?>
+<?php //if (!defined('ISLOADEDBYSTEELSHEET')) die('Must be call by steelsheet'); ?>
 /* <style type="text/css"> */
  
 /* ============================================================================== */
@@ -88,4 +88,6 @@ if (!empty($conf->global->MAIN_THEME_DARKMODEENABLED)) {
 	      }
 	    }";
 }
+
+require __DIR__ . '/style.css';
 ?>

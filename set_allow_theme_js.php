@@ -3,7 +3,7 @@
 // Place this file in Dolibarr htdocs and run it from CLI or browser.
 // Remove it after use.
 
- require_once __DIR__.'\..\..\main.inc.php'; // adapte le chemin si besoin
+ require_once __DIR__.'/../../main.inc.php'; // adapte le chemin si besoin
 
 global $db;
 
@@ -30,8 +30,8 @@ $sql = "REPLACE INTO `" . $table . "` (`name`,`value`,`type`,`visible`,`note`,`e
 $res = $db->query($sql);
 
 if ($res) {
-    echo "Succès : Constante '{$name}' définie à '{$value}' pour entity={$entity}.<br>";
-    echo "Vous pouvez maintenant placer votre fichier JS dans theme/votre_theme/votre_theme.js";
+    echo "// Succès : Constante '{$name}' définie à '{$value}' pour entity={$entity}.";
+    //echo "// Vous pouvez maintenant placer votre fichier JS dans theme/votre_theme/votre_theme.js";
 } else {
-    echo "Erreur SQL: " . $db->lasterror();
+    echo "// Erreur SQL: " . $db->lasterror();
 }

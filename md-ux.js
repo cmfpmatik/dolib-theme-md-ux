@@ -17,21 +17,30 @@
 	// =================================================================================
 	// Utilisez DOL_URL_ROOT pour le chemin de base (ex: /dolibarr).
 	// Le reste du chemin doit être le chemin exact du module.
+	const mainMenuToken = 'mainmenu';
+
 	const quickLinksData = [
-		{ 
-            label: "Produits/Services", 
-            url: "http://localhost/dolibarr/product/index.php?mainmenu=products&leftmenu=" 
-        },
-		{ 
-            label: "Facturation", 
-            url:  "http://localhost/dolibarr/compta/index.php?mainmenu=billing&leftmenu=" 
-        },
-		{ 
-            label: "Accueil Admin", 
-            url: "/admin/index.php" 
-        },
-        // Ajoutez d'autres raccourcis ici :
-        // { label: "Nouveau Tiers", url: DOL_URL_ROOT + "/societe/card.php?action=create" }
+		{
+			label: "Création de devis",
+			url: "/comm/propal/card.php?action=create",
+			visibleOn: "mainmenu"
+			
+		},
+		{
+			label: "Création de facture",
+			url: "/compta/facture/card.php?action=create",
+			visibleOn: "mainmenu"
+		},
+		{
+			label: "Modifier une intervention",
+			url: "/fichinter/card.php?action=create",
+			visibleOn: "mainmenu"
+		},
+		{
+			label: "Ouvrir une note de frais",
+			url: "/expensereport/card.php?action=create",
+			visibleOn: "mainmenu"
+		}
 	];
 
 	// ID du conteneur HTML où seront insérés les liens.
@@ -50,45 +59,67 @@
     }
     
     // Assurez-vous que DOL_URL_ROOT est accessible globalement ou utilisez une valeur par défaut
-    const baseURL = (typeof DOL_URL_ROOT !== 'undefined') ? DOL_URL_ROOT : '/dolibarr'; 
+    const baseURL = (typeof DOL_URL_ROOT !== 'undefined') ? DOL_URL_ROOT : '/'; 
 
-     
+    const currentUrl = window.location.href.toLowerCase();
+
     // --- Création de la <div> enveloppante ---
-        const wrapperDiv = document.createElement('div');
-        // CORRECTION DE L'ERREUR : Passer chaque classe comme argument séparé
-        wrapperDiv.classList.add('titre', 'inline-block');
-    
-    
-    
-    linksData.forEach(item => {
-      
-        // --- Correction de l'URL ---
-        let finalUrl = item.url;
-        // Si l'URL est relative et ne commence pas par le chemin de base (ex: /compta/...),
-        // on ajoute baseURL si ce n'est pas déjà un chemin absolu (http://...)
-        if (!finalUrl.startsWith('http') && !finalUrl.startsWith(baseURL)) {
-             finalUrl = baseURL + finalUrl;
-        }
+    const wrapperDiv = document.createElement('div');
+    // CORRECTION DE L'ERREUR : Passer chaque classe comme argument séparé
+    wrapperDiv.classList.add('titre-link', 'block');
 
-        
-        
-        const newLink = document.createElement('a');
-        newLink.href = finalUrl; // Utilisation de l'URL corrigée
-        newLink.textContent = item.label; // Le libellé cliquable
-        newLink.title = "Accès rapide à " + item.label;
-        newLink.classList.add('custom-nav-shortcut'); 
-      
-      
-        
-         // --- Assemblage ---
-        wrapperDiv.appendChild(newLink);
-        targetElement.appendChild(wrapperDiv);
+    linksData.forEach(item => {
+      const visibility = item.visibleOn || 'all';
+      const shouldDisplay = visibility === 'all' || (visibility === 'mainmenu' && currentUrl.includes(mainMenuToken.toLowerCase()));
+
+      if (!shouldDisplay) {
+        return;
+      }
+
+      // --- Correction de l'URL ---
+      let finalUrl = item.url;
+      // Si l'URL est relative et ne commence pas par le chemin de base (ex: /compta/...),
+      // on ajoute baseURL si ce n'est pas déjà un chemin absolu (http://...)
+      if (!finalUrl.startsWith('http') && !finalUrl.startsWith(baseURL)) {
+           finalUrl = baseURL + finalUrl;
+      }
+
+      const newLink = document.createElement('a');
+      newLink.href = finalUrl; // Utilisation de l'URL corrigée
+      newLink.textContent = item.label; // Le libellé cliquable
+      newLink.title = "Accès rapide à " + item.label;
+      newLink.classList.add('custom-nav-shortcut', 'butAction', 'butActionFav'); 
+
+      // --- Assemblage ---
+      wrapperDiv.appendChild(newLink);
     });
+
+    if (wrapperDiv.children.length > 0) {
+      targetElement.appendChild(wrapperDiv);
+    }
 
     if (window.console && console.log) console.log(linksData.length + " liens de raccourcis injectés.");
     
    
 }
+
+	function moveTabsActionBelowShortcuts() {
+		const tabsAction = document.querySelector('div.tabsAction');
+		const shortcutContainer = document.getElementById(targetContainerId);
+
+		if (!tabsAction || !shortcutContainer) {
+			return;
+		}
+
+		//tabsAction.style.display = 'block';
+		//tabsAction.style.margin = '10px 0 0';
+		tabsAction.style.clear = 'both';
+		//tabsAction.style.width = '100%';
+
+		if (tabsAction.parentNode !== shortcutContainer) {
+			shortcutContainer.appendChild(tabsAction);
+		}
+	}
 undefined 
 
 	// =================================================================================
@@ -128,16 +159,24 @@ undefined
             
             if (haut) {
                 
-                // 2. CRÉATION DU CONTENEUR DE RACCOURCIS
+                // 2. CRÉATION DE L'ENVELOPPE TAB BAR
+                const dragDropAreaTabBar = document.createElement('div');
+                dragDropAreaTabBar.id = 'dragDropAreaTabBar';
+                dragDropAreaTabBar.className = 'tabBar tabBarWithBottom';
+
+                // 3. CRÉATION DU CONTENEUR DE RACCOURCIS
                 const quickLinkContainer = document.createElement('div');
                 quickLinkContainer.id = targetContainerId; 
-                quickLinkContainer.classList.add('titre','inline-block'); 
+                quickLinkContainer.classList.add('titre-link','block'); 
+
+                dragDropAreaTabBar.appendChild(quickLinkContainer);
                 
-                // 3. INJECTION du nouveau conteneur AU DÉBUT de la zone d'en-tête (pour être en haut)
+                // 4. INJECTION du nouveau conteneur AU DÉBUT de la zone d'en-tête (pour être en haut)
                 // L'injection se fait en tant que premier enfant de header#id-top
-                haut.prepend(quickLinkContainer);
+                haut.prepend(dragDropAreaTabBar);
             // Appel de la nouvelle fonction pour INJECTER les liens RAPIDES
             injectQuickLinks(quickLinksData, targetContainerId);
+            moveTabsActionBelowShortcuts();
               
               } else {
                  if (window.console && console.warn) console.warn("Le conteneur principal header#id-top n'a pas été trouvé. Injection impossible.");

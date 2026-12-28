@@ -483,64 +483,16 @@ foreach ($mainmenuusedarray as $val) {
 
 /* Login body moved to style.css */
 
-div.login_block {
-border-left: 1px solid rgba(0,0,0,0.3);
-padding-top: 5px;
-<?php print $left; ?>: 120px;
-top: 0px;
-position: fixed;
-z-index: 10;
-text-align: center;
-vertical-align: middle;
-background: #FFF;
-width: 210px;
-height: 6em;
-}
-
-/* login utilities and forms moved to style.css */
-/* span-icons moved to style.css */
-/*
-.span-icon-user input, .span-icon-password input {
-margin-right: 30px;
-}
-*/
-
-
-/* End bootstrap */
-
 <?php if (!empty($conf->global->MAIN_BUTTON_HIDE_UNAUTHORIZED)) { ?>
     .butActionRefused {
     display: none;
     }
 <?php } ?>
 
-/* --*/
-
-/* ============================================================================== */
-/* blockUI */
-/* ============================================================================== */
-
-
-div.dolEventValid h1, div.dolEventValid h2 {
-color: #567b1b;
-background-color: #e3f0db;
-padding: 5px 5px 5px 5px;
-text-align: left;
-}
-div.dolEventError h1, div.dolEventError h2 {
-color: #a72947;
-background-color: #d79eac;
-padding: 5px 5px 5px 5px;
-text-align: left;
-}
-
 /* ============================================================================== */
 /* Datatable */
 /* ============================================================================== */
 
-table.dataTable tr.odd td.sorting_1, table.dataTable tr.even td.sorting_1 {
-background: none !important;
-}
 .sorting_asc { background: url('<?php echo dol_buildpath('/theme/' . $theme . '/img/sort_asc.png', 1); ?>') no-repeat
 center right !important; }
 .sorting_desc { background: url('<?php echo dol_buildpath('/theme/' . $theme . '/img/sort_desc.png', 1); ?>') no-repeat
@@ -551,53 +503,6 @@ url('<?php echo dol_buildpath('/theme/' . $theme . '/img/sort_asc_disabled.png',
 .sorting_desc_disabled { background:
 url('<?php echo dol_buildpath('/theme/' . $theme . '/img/sort_desc_disabled.png', 1); ?>') no-repeat center right
 !important; }
-.dataTables_paginate {
-margin-top: 8px;
-}
-.paginate_button_disabled {
-opacity: 1 !important;
-color: #888 !important;
-cursor: default !important;
-}
-.paginate_disabled_previous:hover, .paginate_enabled_previous:hover, .paginate_disabled_next:hover,
-.paginate_enabled_next:hover
-{
-font-weight: normal;
-}
-.paginate_enabled_previous:hover, .paginate_enabled_next:hover
-{
-text-decoration: underline !important;
-}
-.paginate_active
-{
-text-decoration: underline !important;
-}
-.paginate_button
-{
-font-weight: normal !important;
-text-decoration: none !important;
-}
-.paging_full_numbers {
-height: inherit !important;
-}
-.paging_full_numbers a.paginate_active:hover, .paging_full_numbers a.paginate_button:hover {
-background-color: #DDD !important;
-}
-.paging_full_numbers, .paging_full_numbers a.paginate_active, .paging_full_numbers a.paginate_button {
-background-color: #FFF !important;
-border-radius: inherit !important;
-}
-.paging_full_numbers a.paginate_button_disabled:hover, .paging_full_numbers a.disabled:hover {
-background-color: #FFF !important;
-}
-.paginate_button, .paginate_active {
-border: 1px solid #ddd !important;
-padding: 6px 12px !important;
-margin-left: -1px !important;
-line-height: 1.42857143 !important;
-margin: 0 0 !important;
-}
-
 
 
 /* ============================================================================== */
@@ -614,156 +519,7 @@ background: url('<?php echo dol_buildpath($path . '/theme/' . $theme . '/img/men
 no-repeat;
 background-position-y: 15px;
 }
-.menu_choix1,.menu_choix2 {
-font-size: 1.4em;
-text-align: left;
-border: 1px solid #666;
-margin-right: 20px;
-}
-.menu_choix1 a, .menu_choix2 a {
-display: block;
-color: #fff;
-text-decoration: none;
-padding-top: 18px;
-padding-left: 54px;
-font-size: 14px;
-height: 40px;
-}
-.menu_choix1 a:hover,.menu_choix2 a:hover {
-color: #6d3f6d;
-}
-.menu li.menu_choix1 {
-padding-top: 6px;
-padding-right: 10px;
-padding-bottom: 2px;
-}
-.menu li.menu_choix2 {
-padding-top: 6px;
-padding-right: 10px;
-padding-bottom: 2px;
-}
 
-/* Demo */
-img.demothumb {
-box-shadow: 2px 2px 8px #888;
-margin-bottom: 4px;
-margin-right: 20px;
-margin-left: 10px;
-}
-
-/* Public */
-/* The theme for public pages */
-.public_body {margin: 20px;}
-.public_border {border: 1px solid #888;}
-
-
-li.tmenu, li.tmenusel {
-min-width: 30px;
-}
-div.tmenucenter {
-text-overflow: clip;
-}
-
-#tooltip {
-position: absolute;
-width: 300px;
-}
-select {
-width: 98%;
-min-width: 0 !important;
-}
-.fiche select {width: inherit;}
-div.divphotoref {
-padding-right: 5px;
-}
-img.photoref, div.photoref {
-border: none;
--moz-box-shadow: none;
--webkit-box-shadow: none;
-box-shadow: none;
-padding: 4px;
-height: 20px;
-width: 20px;
-object-fit: contain;
-}
-
-}
-div.login_block_user, div.login_block_other {display: inline-block;}
-#addNote {left: 0.5em!important;}
-table.valid { position: absolute;
-top: 0;
-width: 100%;
-left: 0;
-z-index: 99999;
-bottom: 0;
-height: 100%;background-color:rgba(213, 186, 168, 0.48);
-}
-table.valid tbody {width: 50%;
-display: block;
-margin: 15% auto;
-border: 1px solid #FFF;
-padding: 1em;
-background-color: #D5BAA8;}
-
-div.tabsAction{
-position: fixed;
-top: 0;right: 0;
-background-color: rgba(255, 255, 255, 0.5);
-padding: 0.5em;
-border: 1px solid rgb(224, 224, 224);
-margin: 0px 14px;
-max-width : 100%;
-}
-#blockvmenusearch input.button {width: 50px !important;margin: 0;}
-
-#mainmenua_billing .mainmenuaspan, #mainmenutd_accountancy .mainmenuaspan, #mainmenua_bank .mainmenuaspan,
-#mainmenua_products .mainmenuaspan {display: none!important;}
-#mainmenua_accountancy::after {content: 'Financier';}
-#mainmenua_bank::after {content: 'Bancaires';}
-#mainmenua_products::after {content: 'Marchandises';}
-#mainmenua_billing::after {content: 'Facturation';}
-
-.breadCrumbHolder.module {margin-left: 270px;}
-.sidebar-collapse .breadCrumbHolder.module {margin-left: 120px;}
-.breadCrumb {padding-left: 1em !important;width: 98%!important;}
-#breadCrumb ul li.first {display:none;}
-#breadCrumb.breadCrumb ul li span,.breadCrumb ul li a {display: inherit!important;float: inherit !important;}
-#breadCrumb ul {
-max-width: 100%;
-display: block;
-}
-
-<?php if (GETPOST("optioncss") == 'print') { ?>
-    body { background-color: #FFFFFF;}
-    .tabsAction, .side-nav,.hideonprint,div.tmenudiv,div#tmenu_tooltip,div.login_block,.vmenu {display: none!important;}
-    #id-container, .fiche {margin:0.5em!important;}
-
-<?php } ?>
-
-.highlight, .highlight a {
-font-weight: 800 !important;
-}
-
-/* */
-/* Custom styles pages for explicit attribut */
-/* */
-
-form[name="expensereport"] td.left {
-max-height: 6em;
-display: block;
-overflow: auto;
-padding: 0.5em;
-}
-/* Force values for small screen 570 */
-@media only screen and (max-width: 570px)
-{
-.box-flex-item {
-margin: 3px 2px 3px 2px !important;
-}
-div.refidno {
-font-size: <?php print is_numeric($fontsize) ? ($fontsize + 3) . 'px' : $fontsize; ?> !important;
-}
-}
 /* ============================================================================== */
 /* Custom styles for Main page <?php print $_SERVER['ORIG_PATH_INFO']; ?> */
 /* ============================================================================== */
@@ -801,5 +557,5 @@ if (is_object($db))
 /* ====================== MLB PART ============================ */
 /* =========================================================== */
 
-require __DIR__ . '/style.css';
+//require __DIR__ . '/style.css';
 ?>

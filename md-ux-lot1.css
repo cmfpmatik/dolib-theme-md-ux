@@ -116,7 +116,7 @@ html.mdux #id-left .vmenu {
 }
 
 /* --- Mobile --------------------------------------------------------------- */
-@media only screen and (max-width: 767px) {
+@media only screen and (max-width: 1023px) {
   :root {
     --mdux-user: 150px;
   }

@@ -69,6 +69,12 @@
         return;
     }
     
+    // Repris par le bouton Créer (lot 2)
+    window.mduxQuickLinks = linksData.map(item => ({
+      label: item.label,
+      url: /^https?:\/\//i.test(item.url) ? item.url : baseURL + item.url
+    }));
+
     const currentUrl = window.location.href.toLowerCase();
 
     // --- Création de la <div> enveloppante ---
@@ -369,5 +375,140 @@ undefined
 		document.addEventListener('DOMContentLoaded', initTopBar);
 	} else {
 		initTopBar();
+	}
+})();
+
+// =====================================================================================
+// Lot 2 : bouton Créer et menu Plus sur les fiches
+// Mise en forme : md-ux-lot2.css
+// =====================================================================================
+(function() {
+	'use strict';
+
+	const root = document.documentElement;
+	root.classList.add('mdux2');
+
+	// Actions mises en avant, de la plus à la moins importante ; les autres vont dans « Plus »
+	const mainActions = [
+		/[?&]action=(valid|validate|confirm_validate)\b/,
+		/\/paiement(\/|\.php).*[?&]action=create\b/,
+		/[?&]action=(presend|presend_mail)\b/,
+		/[?&]action=(edit|modif|modify)\b/
+	];
+	const visibleCount = 3;
+
+	function getButton(item) {
+		const selector = '.butAction, .butActionDelete, .butActionRefused';
+		if (item.matches(selector)) return item;
+		const buttons = item.querySelectorAll(selector);
+		return buttons.length === 1 ? buttons[0] : null;
+	}
+
+	function getRank(button) {
+		const href = button.getAttribute('href') || '';
+		const rank = mainActions.findIndex(function(pattern) { return pattern.test(href); });
+		return rank < 0 ? mainActions.length : rank;
+	}
+
+	function initCreateButton() {
+		const dropdown = document.getElementById('topmenu-quickadd-dropdown');
+		const toggle = dropdown && dropdown.querySelector('a.dropdown-toggle');
+		const list = dropdown && dropdown.querySelector('.dropdown-quickadd-list');
+		if (!toggle || !list) return;
+
+		const label = document.createElement('span');
+		label.className = 'mdux-create-label';
+		label.textContent = 'Créer';
+		toggle.appendChild(label);
+
+		// Raccourcis du thème absents du menu de Dolibarr (note de frais)
+		const known = Array.from(list.querySelectorAll('a[href]')).map(function(a) { return a.pathname; });
+		(window.mduxQuickLinks || []).forEach(function(link) {
+			const a = document.createElement('a');
+			a.href = link.url;
+			if (known.includes(a.pathname)) return;
+			a.className = 'dropdown-item quickadd-item';
+			const icon = document.createElement('span');
+			icon.className = 'fas fa-wallet';
+			icon.style.width = '18px';
+			const text = link.label.replace(/^(Ouvrir une |Création (de |d'une ))/, '');
+			a.append(icon, ' ' + text.charAt(0).toUpperCase() + text.slice(1));
+			list.appendChild(a);
+		});
+	}
+
+	function initMoreMenu() {
+		const actions = document.querySelector('#mdux-shortcuts > .tabsAction');
+		if (!actions) return;
+
+		const items = Array.from(actions.children)
+			.map(function(item) { return { item: item, button: getButton(item) }; })
+			.filter(function(entry) { return entry.button; });
+		if (items.length <= visibleCount + 1) return;
+
+		const usable = items.filter(function(entry) { return entry.button.classList.contains('butAction'); });
+		const visible = usable
+			.slice()
+			.sort(function(a, b) { return getRank(a.button) - getRank(b.button); })
+			.slice(0, visibleCount);
+		const others = items.filter(function(entry) { return !visible.includes(entry); });
+		const isDelete = function(entry) { return entry.button.classList.contains('butActionDelete'); };
+
+		const more = document.createElement('div');
+		more.className = 'mdux-more';
+		const toggle = document.createElement('button');
+		toggle.type = 'button';
+		toggle.className = 'mdux-more-toggle';
+		toggle.setAttribute('aria-expanded', 'false');
+		toggle.textContent = 'Plus ▾';
+		const menu = document.createElement('div');
+		menu.className = 'mdux-more-menu';
+		others.filter(function(entry) { return !isDelete(entry); })
+			.concat(others.filter(isDelete))
+			.forEach(function(entry) { menu.appendChild(entry.item); });
+		more.append(toggle, menu);
+
+		actions.prepend.apply(actions, visible.map(function(entry) { return entry.item; }));
+		actions.appendChild(more);
+
+		function setOpen(open) {
+			more.classList.toggle('open', open);
+			toggle.setAttribute('aria-expanded', String(open));
+			if (!open) return;
+			// Garde le menu dans l'écran
+			menu.style.right = '0px';
+			const left = menu.getBoundingClientRect().left;
+			if (left < 8) menu.style.right = (left - 8) + 'px';
+		}
+
+		toggle.addEventListener('click', function() { setOpen(!more.classList.contains('open')); });
+		document.addEventListener('click', function(event) {
+			if (!more.contains(event.target)) setOpen(false);
+		});
+		document.addEventListener('keydown', function(event) {
+			if (event.key === 'Escape' && more.classList.contains('open')) {
+				setOpen(false);
+				toggle.focus();
+			}
+		});
+	}
+
+	function init() {
+		// Ancienne feuille de style encore en cache : on garde l'affichage précédent
+		if (!getComputedStyle(root).getPropertyValue('--mdux2')) {
+			root.classList.remove('mdux2');
+			return;
+		}
+		initCreateButton();
+		initMoreMenu();
+	}
+
+	// Même mécanisme que plus haut : passe après l'ajout des raccourcis
+	if (window.jQuery) {
+		window.jQuery(init);
+	} else if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', init);
+	} else {
+		init();
 	}
 })();

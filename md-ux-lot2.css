@@ -1,0 +1,267 @@
+/* ==========================================================================
+   MD-UX - Lot 2 : ergonomie (hauteur, en-têtes fixes, bouton Créer, menu Plus)
+   Chargé après md-ux-lot1.css par global.inc.php. Actif seulement si md-ux.js
+   pose la classe "mdux2" sur <html>.
+   ========================================================================== */
+
+:root {
+  --mdux2: 1;
+}
+
+/* --- Moins de vide en haut des pages -------------------------------------- */
+html.mdux2 #mdux-shortcuts {
+  padding: 0;
+}
+
+html.mdux2 #mdux-shortcuts > .tabsAction {
+  margin: 0;
+  padding: 10px 0 4px;
+}
+
+html.mdux2 #id-container > #id-right {
+  padding-top: 10px;
+}
+
+html.mdux2 table.table-fiche-title {
+  margin-bottom: 8px;
+}
+
+html.mdux2 table.table-fiche-title .col-title .titre {
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* --- Bouton Créer : remplace les raccourcis ------------------------------- */
+html.mdux2 body:has(#topmenu-quickadd-dropdown) #mdux-shortcuts .custom-nav-shortcut {
+  display: none;
+}
+
+.mdux-create-label {
+  display: none;
+}
+
+@media only screen and (min-width: 768px) {
+  html.mdux2 {
+    --mdux-user: 250px;
+  }
+
+  html.mdux2 #topmenu-quickadd-dropdown > a.dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: 32px;
+    margin-right: 6px;
+    padding: 0 12px;
+    border-radius: 4px;
+    background: #0059b3;
+    color: #fff !important;
+    text-decoration: none;
+  }
+
+  html.mdux2 #topmenu-quickadd-dropdown > a.dropdown-toggle :is(i, span) {
+    color: #fff !important;
+  }
+
+  html.mdux2 .mdux-create-label {
+    display: inline;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+/* --- Fiches : action principale et menu Plus ------------------------------ */
+html.mdux2 .mdux-more {
+  position: relative;
+  display: inline-block;
+}
+
+html.mdux2 .mdux-more-toggle {
+  min-height: 32px;
+  margin: 0 0.6em;
+  padding: 0.5em 1em;
+  border: 1px solid #8a8a8a;
+  border-radius: 3px;
+  background: #fff;
+  color: #222;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+html.mdux2 .mdux-more-toggle:focus-visible {
+  outline: 2px solid #0059b3;
+  outline-offset: 2px;
+}
+
+html.mdux2 .mdux-more-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 100;
+  display: none;
+  box-sizing: border-box;
+  min-width: 260px;
+  max-width: calc(100vw - 16px);
+  padding: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  text-align: left;
+}
+
+html.mdux2 .mdux-more.open .mdux-more-menu {
+  display: block;
+}
+
+html.mdux2 .mdux-more-menu > div {
+  display: block;
+  margin: 0;
+}
+
+html.mdux2 .mdux-more-menu :is(.butAction, .butActionDelete, .butActionRefused) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 !important;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #222 !important;
+  text-align: left;
+  text-shadow: none;
+  white-space: normal;
+}
+
+html.mdux2 .mdux-more-menu :is(.butAction, .butActionDelete):is(:hover, :focus) {
+  background: #eef3f9;
+}
+
+html.mdux2 .mdux-more-menu .butActionRefused {
+  color: #767676 !important;
+}
+
+html.mdux2 .mdux-more-menu .butActionDelete {
+  border-top: 1px solid #ddd;
+  color: #b00020 !important;
+}
+
+/* --- Pagination sur une seule ligne --------------------------------------- */
+html.mdux2 .pagination > ul {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+html.mdux2 .pagination > ul > li {
+  flex: 0 0 auto;
+  padding: 0;
+}
+
+html.mdux2 .pagination input.pageplusone {
+  width: 48px !important;
+}
+
+html.mdux2 .pagination .select2-container {
+  width: 76px !important;
+}
+
+html.mdux2 .pagination .select2-selection__rendered {
+  padding-left: 4px;
+  text-overflow: clip;
+}
+
+html.mdux2 table.table-fiche-title .col-right {
+  white-space: nowrap;
+}
+
+/* Dolibarr fige la largeur de cette liste d'actions à celle de l'écran */
+html.mdux2 table.table-fiche-title .col-center .select2-container {
+  width: 240px !important;
+  max-width: 100%;
+}
+
+/* Le menu Plus doit pouvoir dépasser de la barre d'actions */
+html.mdux2 #mdux-shortcuts-bar.tabBar,
+html.mdux2 #mdux-shortcuts,
+html.mdux2 #mdux-shortcuts > .tabsAction {
+  overflow: visible;
+}
+
+html.mdux2 #topmenu-quickadd-dropdown .dropdown-menu {
+  min-width: 250px;
+}
+
+@media only screen and (max-width: 767px) {
+  html.mdux2 table.table-fiche-title > tbody > tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  html.mdux2 table.table-fiche-title .col-right {
+    flex: 1 1 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  html.mdux2 table.table-fiche-title .pagination {
+    float: none;
+  }
+
+  html.mdux2 .pagination > ul > li {
+    flex: 0 1 auto;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  html.mdux2 table.table-fiche-title .col-picto {
+    flex: 0 0 44px;
+  }
+
+  html.mdux2 .pagination > ul {
+    flex-wrap: wrap;
+  }
+}
+
+/* --- En-têtes de liste : plus compacts et plus lisibles -------------------- */
+html.mdux2 table.liste tr.liste_titre:not(.liste_titre_filter) > :is(th, td) {
+  padding: 7px 6px;
+  color: #222;
+  font-size: 14px;
+  opacity: 1;
+}
+
+html.mdux2 table.liste tr.liste_titre:not(.liste_titre_filter) > :is(th, td) a {
+  color: #222;
+}
+
+html.mdux2 table.liste tr.liste_titre_filter .select2-container {
+  max-width: 130px;
+}
+
+/* --- En-têtes de liste fixes : la page défile, l'en-tête reste ------------- */
+@media only screen and (min-width: 1024px) {
+  html.mdux2 table.liste tr.liste_titre:not(.liste_titre_filter) > :is(th, td) {
+    position: sticky;
+    top: var(--mdux-bar);
+    z-index: 20;
+    background-color: #c4c0be;
+  }
+}
+
+@media print {
+  html.mdux2 .mdux-more {
+    display: none;
+  }
+
+  html.mdux2 table.liste tr.liste_titre > :is(th, td) {
+    position: static;
+  }
+}

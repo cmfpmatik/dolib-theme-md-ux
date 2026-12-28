@@ -92,4 +92,9 @@ if (!empty($conf->global->MAIN_THEME_DARKMODEENABLED)) {
 require __DIR__ . '/style.css';
 require __DIR__ . '/md-ux-lot1.css';
 require __DIR__ . '/md-ux-lot2.css';
+require __DIR__ . '/md-ux-lot3.css';
+// Couleurs propres au site, facultatives
+if (is_file(__DIR__ . '/md-ux-couleurs.css')) {
+	require __DIR__ . '/md-ux-couleurs.css';
+}
 ?>

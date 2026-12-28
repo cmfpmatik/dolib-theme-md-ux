@@ -1,0 +1,462 @@
+/* ==========================================================================
+   MD-UX - Lot 3 : modernisation (boutons à plat, en-têtes clairs, lisibilité)
+   Chargé après md-ux-lot2.css par global.inc.php. Actif seulement si md-ux.js
+   pose la classe "mdux2" sur <html>.
+   Les couleurs sont des variables : md-ux-couleurs.css, facultatif, les remplace.
+   ========================================================================== */
+
+:root {
+  --mdux3: 1;
+  --mdux-main: #0059b3;
+  --mdux-main-dark: #00458c;
+  --mdux-tint: #eef4fb;
+  --mdux-link: #0b4a8f;
+  --mdux-ink: #1f2328;
+  --mdux-soft: #59636e;
+  --mdux-line: #d9dde2;
+  --mdux-head: #f1f3f5;
+  --mdux-page: #f8f9fa;
+  --mdux-danger: #b3261e;
+}
+
+/* --- Texte et liens -------------------------------------------------------- */
+html.mdux2 {
+  --font-size-base: 14px;
+  --colortext: var(--mdux-ink);
+  --colortextlink: var(--mdux-link);
+  --fieldrequiredcolor: var(--mdux-ink);
+}
+
+html.mdux2 body {
+  background: var(--mdux-page);
+}
+
+html.mdux2 #id-right a:not(.butAction, .butActionDelete, .butActionRefused, .butActionNew, .button, .tab, .badge, .btnTitle),
+html.mdux2 .breadCrumb a {
+  color: var(--mdux-link);
+}
+
+html.mdux2 #id-right a:not(.butAction, .butActionDelete, .butActionRefused, .button, .tab, .btnTitle):hover {
+  color: var(--mdux-main-dark);
+  text-decoration: underline;
+}
+
+html.mdux2 :is(.opacitymedium, .opacitymediumbycolor, .optiongrey, table.border td.titlefield, table.tableforfield > tbody > tr > td:first-child) {
+  color: var(--mdux-soft);
+  opacity: 1;
+}
+
+html.mdux2 :is(.titre, .refid) {
+  color: var(--mdux-ink);
+}
+
+html.mdux2 table.table-fiche-title .col-title .titre {
+  font-size: 18px;
+}
+
+html.mdux2 .refid {
+  font-size: 18px;
+}
+
+html.mdux2 ::placeholder {
+  color: #767676;
+}
+
+/* --- Boutons à plat -------------------------------------------------------- */
+html.mdux2 :is(.button, .butAction, .butActionDelete, .butActionRefused, .butActionFav, .buttonDelete) {
+  border-radius: 6px;
+  background-image: none !important;
+  box-shadow: none;
+  text-shadow: none !important;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+html.mdux2 .butAction {
+  border-color: var(--mdux-main);
+  background-color: var(--mdux-main);
+  color: #fff !important;
+}
+
+html.mdux2 .butAction:is(:hover, :focus-visible) {
+  border-color: var(--mdux-main-dark);
+  background-color: var(--mdux-main-dark);
+  opacity: 1;
+  transform: none;
+}
+
+/* Une seule action forte par fiche, posée par md-ux.js ; les autres discrètes */
+html.mdux2 .tabsAction:has(.mdux-main) .butAction:not(.mdux-main, .mdux-more-menu *),
+html.mdux2 .mdux-more-toggle {
+  border: 1px solid var(--mdux-line);
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--mdux-ink) !important;
+  font-weight: 600;
+}
+
+html.mdux2 .tabsAction:has(.mdux-main) .butAction:not(.mdux-main, .mdux-more-menu *):is(:hover, :focus-visible),
+html.mdux2 .mdux-more-toggle:hover {
+  border-color: var(--mdux-main);
+  background-color: var(--mdux-tint);
+}
+
+html.mdux2 :is(.button, .butActionFav) {
+  border-color: var(--mdux-line) !important;
+  background-color: #fff !important;
+  color: var(--mdux-ink) !important;
+}
+
+html.mdux2 :is(.button, .butActionFav):is(:hover, :focus-visible) {
+  border-color: var(--mdux-main) !important;
+  background-color: var(--mdux-tint) !important;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Enregistrer, Créer, Valider : bouton fort des formulaires */
+html.mdux2 #id-right :is(.button-save, .button-add, input.button[name="save"], input.button[name="add"]):not(.button-cancel, .smallpaddingimp) {
+  border-color: var(--mdux-main) !important;
+  background-color: var(--mdux-main) !important;
+  color: #fff !important;
+}
+
+html.mdux2 :is(.butActionDelete, .buttonDelete) {
+  border-color: var(--mdux-danger);
+  background-color: #fff;
+  color: var(--mdux-danger) !important;
+}
+
+html.mdux2 :is(.butActionDelete, .buttonDelete):is(:hover, :focus-visible) {
+  background-color: #fdf0ef;
+  opacity: 1;
+  transform: none;
+}
+
+html.mdux2 .butActionRefused {
+  border-color: var(--mdux-line);
+  background-color: var(--mdux-head);
+  color: #6b737c !important;
+}
+
+html.mdux2 :is(.button, .butAction):disabled {
+  opacity: 0.55;
+}
+
+/* Dans le menu Plus : simples lignes, comme au lot 2 */
+html.mdux2 .tabsAction .mdux-more-menu :is(.butAction, .butActionDelete, .butActionRefused) {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-weight: 400;
+}
+
+html.mdux2 .tabsAction .mdux-more-menu .butActionDelete {
+  border-top: 1px solid var(--mdux-line);
+}
+
+html.mdux2 .tabsAction .mdux-more-menu :is(.butAction, .butActionDelete):is(:hover, :focus-visible) {
+  background-color: var(--mdux-tint);
+}
+
+html.mdux2 .mdux-more-menu,
+html.mdux2 .dropdown-menu {
+  border-color: var(--mdux-line);
+  border-radius: 8px;
+}
+
+html.mdux2 .pagination a,
+html.mdux2 .pagination :is(li.pagination, li) > span:not(.inactive, .select2, [class*="fa-"]) {
+  border-radius: 6px;
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none;
+}
+
+html.mdux2 .pagination {
+  font-size: 13px;
+}
+
+html.mdux2 .pagination a:hover {
+  background-color: var(--mdux-tint) !important;
+}
+
+html.mdux2 li.noborder.litext,
+html.mdux2 li.noborder.litext a {
+  box-shadow: none;
+}
+
+html.mdux2 .btnTitle {
+  color: var(--mdux-main);
+}
+
+/* Repère visible au clavier */
+html.mdux2 :is(a, button, input, select, textarea, .select2-selection):focus-visible {
+  outline: 2px solid var(--mdux-main);
+  outline-offset: 1px;
+}
+
+/* --- Champs ---------------------------------------------------------------- */
+html.mdux2 #id-right :is(input:not([type="checkbox"], [type="radio"], [type="image"], [type="submit"], [type="button"], [type="file"], [type="hidden"], .button), select, textarea) {
+  border: 1px solid #a9b0b8;
+  border-radius: 5px;
+}
+
+html.mdux2 #id-right .select2-container--default .select2-selection {
+  border: 1px solid #a9b0b8;
+  border-radius: 5px;
+}
+
+html.mdux2 .select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: var(--mdux-ink) !important;
+}
+
+html.mdux2 .select2-container--default .select2-selection__placeholder {
+  color: #6b737c;
+  opacity: 1;
+}
+
+/* --- En-têtes de listes et de blocs ---------------------------------------- */
+html.mdux2 :is(tr.liste_titre, tr.liste_titre_sel, tr.liste_titre_filter, tr.box_titre, div.liste_titre, form.liste_titre, table.dataTable thead tr) {
+  border-bottom-color: var(--mdux-line);
+  background: var(--mdux-head) !important;
+  color: var(--mdux-ink);
+}
+
+html.mdux2 :is(tr.liste_titre, tr.liste_titre_sel, tr.box_titre) > :is(th, td) {
+  border-bottom: 1px solid var(--mdux-line) !important;
+  color: var(--mdux-ink);
+  font-size: 14px;
+  opacity: 1 !important;
+}
+
+html.mdux2 :is(tr.liste_titre, tr.liste_titre_sel) > :is(th, td) + :is(th, td) {
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+html.mdux2 #id-right :is(tr.liste_titre, tr.liste_titre_sel, tr.box_titre) a:not(.butAction, .button) {
+  color: var(--mdux-ink) !important;
+}
+
+html.mdux2 table.liste tr.liste_titre:not(.liste_titre_filter) > :is(th, td) {
+  background-color: var(--mdux-head);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Filtres */
+html.mdux2 :is(tr.liste_titre_filter > td, div.liste_titre, div.liste_titre div) {
+  font-size: 14px;
+}
+
+/* --- Lignes de tableau ----------------------------------------------------- */
+html.mdux2 :is(.noborder, .liste) > tbody > tr:not(.liste_titre, .liste_titre_filter, .liste_total, .box_titre) > td {
+  border-bottom: 1px solid #e6e9ec;
+  background-color: #fff;
+}
+
+html.mdux2 table.liste {
+  --font-size-base: 13px;
+  font-size: 13px;
+}
+
+html.mdux2 table.liste > tbody > tr > td {
+  font-size: 13px;
+}
+
+/* Survol : une teinte, au lieu d'un texte pâli */
+html.mdux2 .oddeven:hover {
+  opacity: 1;
+}
+
+html.mdux2 :is(.noborder, .liste) > tbody > tr.oddeven:not(.nohover):hover > td {
+  background-color: var(--mdux-tint);
+}
+
+html.mdux2 tr.liste_total > td {
+  border-top: 1px solid var(--mdux-line);
+  background-color: var(--mdux-head);
+  color: var(--mdux-ink);
+  font-weight: 600;
+}
+
+/* --- Fiches et onglets ----------------------------------------------------- */
+html.mdux2 #id-right a.tab {
+  color: var(--mdux-soft) !important;
+  font-weight: 600;
+}
+
+html.mdux2 #id-right :is(.tabunactive, .tabactive) {
+  border: 0 !important;
+  border-bottom: 3px solid transparent !important;
+  background: none !important;
+}
+
+html.mdux2 #id-right .tabactive {
+  border-bottom-color: var(--mdux-main) !important;
+}
+
+html.mdux2 #id-right .tabactive a.tab,
+html.mdux2 #id-right a.tab:hover {
+  color: var(--mdux-main) !important;
+  text-decoration: none;
+}
+
+html.mdux2 #id-right div.tabBar {
+  border-color: var(--mdux-line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+html.mdux2 #id-container > #mdux-shortcuts-bar.tabBar {
+  background: none;
+}
+
+html.mdux2 table.border.tableforfield > tbody > tr,
+html.mdux2 table.border.tableforfield > tbody > tr > td {
+  border-color: #e6e9ec;
+  background-color: #fff;
+}
+
+html.mdux2 table.border.tableforfield {
+  border-top: 1px solid var(--mdux-line);
+}
+
+/* --- États : couleurs plus calmes, texte plus lisible ---------------------- */
+html.mdux2 .badge:not(.badge-dot) {
+  padding: 4px 8px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+html.mdux2 .badge.badge-status:not(.badge-dot).badge-status1 {
+  background-color: #c62828;
+}
+
+html.mdux2 .badge.badge-status:not(.badge-dot):is(.badge-status2, .badge-status3, .badge-status4, .badge-status5) {
+  background-color: #2e7d55;
+}
+
+html.mdux2 .badge.badge-status:not(.badge-dot).badge-status9,
+html.mdux2 .badge-warning {
+  background-color: #ffb74d;
+  color: #3a2400;
+}
+
+html.mdux2 #id-right a .badge-warning,
+html.mdux2 #id-right .badge-warning :is(i, span) {
+  color: #3a2400;
+}
+
+/* --- Accueil --------------------------------------------------------------- */
+html.mdux2 .info-box {
+  overflow: hidden;
+  border-color: var(--mdux-line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+
+html.mdux2 .info-box-icon {
+  background: var(--mdux-head) !important;
+}
+
+html.mdux2 .info-box-title {
+  color: var(--mdux-ink);
+  font-size: 13px;
+  text-transform: none;
+}
+
+html.mdux2 :is(.info-box-text, .progress-description) {
+  font-size: 13px;
+}
+
+html.mdux2 table.boxtable {
+  border: 1px solid var(--mdux-line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+html.mdux2 .boxstats {
+  border-color: var(--mdux-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--mdux-soft);
+}
+
+/* --- Menu et barre du haut ------------------------------------------------- */
+html.mdux2 #mdux-topbar {
+  border-bottom: 1px solid var(--mdux-line);
+}
+
+html.mdux2 .side-nav-vert {
+  background-color: #fff;
+}
+
+html.mdux2 li.tmenusel {
+  margin-top: -8px;
+  padding-top: 8px;
+  border-radius: 8px;
+  background-color: var(--mdux-tint);
+  box-shadow: inset 3px 0 0 var(--mdux-main);
+  opacity: 1;
+}
+
+html.mdux2 li.tmenusel :is(a, span, div, i),
+html.mdux2 li.tmenusel :is(span, i)::before {
+  color: var(--mdux-main) !important;
+}
+
+html.mdux2 li.tmenusel .tmenucenter {
+  background: none;
+}
+
+html.mdux2 li.tmenu:hover {
+  border-radius: 8px;
+  background-color: var(--mdux-head);
+}
+
+html.mdux2 .side-nav,
+html.mdux2 #id-left {
+  border-color: var(--mdux-line);
+  box-shadow: none;
+}
+
+@media only screen and (min-width: 768px) {
+  html.mdux2 #topmenu-quickadd-dropdown > a.dropdown-toggle {
+    border-radius: 6px;
+    background: var(--mdux-main);
+  }
+
+  html.mdux2 #topmenu-quickadd-dropdown > a.dropdown-toggle:hover {
+    background: var(--mdux-main-dark);
+  }
+}
+
+/* --- Mobile : même place qu'avant, texte compact ---------------------------- */
+@media only screen and (max-width: 767px) {
+  html.mdux2 {
+    --font-size-base: 13px;
+  }
+
+  html.mdux2 #mdux-shortcuts :is(.butAction, .butActionDelete, .butActionRefused, .mdux-more-toggle) {
+    margin: 4px !important;
+    padding: 5px 10px;
+  }
+
+  html.mdux2 #mdux-shortcuts .mdux-more-menu :is(.butAction, .butActionDelete, .butActionRefused) {
+    margin: 0 !important;
+    padding: 10px 16px;
+  }
+
+  html.mdux2 #id-right a.tab {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  html.mdux2 div.arearef {
+    font-size: 12.8px;
+  }
+}

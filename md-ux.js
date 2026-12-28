@@ -444,9 +444,17 @@ undefined
 		const items = Array.from(actions.children)
 			.map(function(item) { return { item: item, button: getButton(item) }; })
 			.filter(function(entry) { return entry.button; });
+		const usable = items.filter(function(entry) { return entry.button.classList.contains('butAction'); });
+
+		// Lot 3 : une seule action forte par fiche, la plus importante
+		if (usable.length) {
+			usable.reduce(function(best, entry) {
+				return getRank(entry.button) < getRank(best.button) ? entry : best;
+			}).button.classList.add('mdux-main');
+		}
+
 		if (items.length <= visibleCount + 1) return;
 
-		const usable = items.filter(function(entry) { return entry.button.classList.contains('butAction'); });
 		const visible = usable
 			.slice()
 			.sort(function(a, b) { return getRank(a.button) - getRank(b.button); })

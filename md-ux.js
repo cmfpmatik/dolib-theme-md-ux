@@ -702,9 +702,12 @@ undefined
 			const entries = [];
 			group.querySelectorAll('li').forEach(function(item) {
 				const match = /lilevel([1-9])/.exec(item.className);
-				const label = item.textContent.trim();
+				// Dolibarr 24 imbrique les sous-menus dans leur parent : ne garder que l'entrée elle-même
+				const own = item.cloneNode(true);
+				own.querySelectorAll('ul, li').forEach(function(node) { node.remove(); });
+				const label = own.textContent.trim();
 				if (!match || !label) return;
-				const link = item.querySelector('a[href]');
+				const link = own.querySelector('a[href]');
 				const href = link ? link.getAttribute('href') : '';
 				const entry = { level: Number(match[1]), label: label, href: /^(\/|#)?$/.test(href) ? '' : href, children: [] };
 				if (entry.level === 1 || !entries.length) entries.push(entry);

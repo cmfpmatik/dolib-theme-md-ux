@@ -1,4 +1,4 @@
-#🎨 Theme MD-UX pour Dolibarr
+# 🎨 Theme MD-UX pour Dolibarr — 4.1.0
 
 MD-UX est un thème ergonomique pour Dolibarr ERP/CRM, conçu pour offrir une expérience utilisateur (UX) moderne, fluide et entièrement responsive. Basé sur les principes du Material Design, il transforme l'interface classique de Dolibarr pour la rendre plus claire et agréable au quotidien.
 ✨ Points forts
@@ -20,13 +20,11 @@ MD-UX est un thème ergonomique pour Dolibarr ERP/CRM, conçu pour offrir une ex
 🛠 Installation
 Méthode 1 : Installation manuelle (Recommandée)
 
-    Téléchargez l'archive ZIP depuis GitHub.
+    Téléchargez `theme_mdux-4.1.0.zip` depuis la page Releases de GitHub ou le Dolistore.
 
     Décompressez l'archive sur votre ordinateur.
 
-    Renommez le dossier extrait (ex: dolib-theme-md-ux-master) en md-ux.
-
-    Transférez ce dossier md-ux dans le répertoire des thèmes de votre installation Dolibarr :
+    Copiez son dossier `htdocs/theme/md-ux` dans le répertoire des thèmes de votre installation Dolibarr :
 
     htdocs/theme/
 
@@ -44,7 +42,7 @@ Méthode 1 : Installation manuelle (Recommandée)
 
 Le thème est activement testé et maintenu pour les versions suivantes :
 
-    Dolibarr v14 à v20+
+    Dolibarr v20 à v24 (PHP 7.2 minimum)
 
 🤝 Contribuer
 
